@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Património - SNPE / MF</title>
+  <link rel="icon" type="image/jpeg" href="/icon.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Barra Superior Institucional -->
+  <div id="site-header"></div>
+
+  <!-- Secção: Áreas do Património -->
+  <section id="patrimonio" class="section bg-light">
+    <div class="container">
+      <span class="section-tag">Competências</span>
+      <h2 class="section-title" data-setting="patrimonio_title">Áreas de Gestão Patrimonial</h2>
+      <p class="section-desc" data-setting="patrimonio_desc">O SNPE assegura a gestão eficiente e transparente do património público da Guiné-Bissau.</p>
+      <div class="three-cols">
+        <div class="feature-card">
+          <img src="images/12d.jpg" alt="Património Imobiliário" class="feature-photo" data-setting-src="pat1_image">
+          <h3 data-setting="pat1_title">Património Imobiliário</h3>
+          <p data-setting="pat1_text">Registo predial do Estado, gestão de edifícios administrativos, residências oficiais e vistorias técnicas de ocupação.</p>
+        </div>
+        <div class="feature-card">
+          <img src="images/patrimonio-frota.jpg" alt="Património Mobiliário e Frota" class="feature-photo" data-setting-src="pat2_image">
+          <h3 data-setting="pat2_title">Património Mobiliário e Frota</h3>
+          <p data-setting="pat2_text">Etiquetagem, atribuição de códigos de inventário, controlo de viaturas oficiais, equipamentos informáticos e mobiliário.</p>
+        </div>
+        <div class="feature-card">
+          <img src="images/12d.jpg" alt="Regularização e Fiscalização" class="feature-photo" data-setting-src="pat3_image">
+          <h3 data-setting="pat3_title">Regularização e Fiscalização</h3>
+          <p data-setting="pat3_text">Levantamento de bens sem registo, emissão de pareceres patrimoniais e acompanhamento de processos de regularização.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="script.js"></script>
+
+  <script>
+    (function () {
+      const textosCorretos = {
+        patrimonio_title: "Áreas de Gestão Patrimonial",
+        patrimonio_desc: "O SNPE assegura a gestão eficiente e transparente do património público da Guiné-Bissau.",
+        pat1_title: "Património Imobiliário",
+        pat1_text: "Registo predial do Estado, gestão de edifícios administrativos, residências oficiais e vistorias técnicas de ocupação.",
+        pat2_title: "Património Mobiliário e Frota",
+        pat2_text: "Etiquetagem, atribuição de códigos de inventário, controlo de viaturas oficiais, equipamentos informáticos e mobiliário.",
+        pat3_title: "Regularização e Fiscalização",
+        pat3_text: "Levantamento de bens sem registo, emissão de pareceres patrimoniais e acompanhamento de processos de regularização."
+      };
+
+      const imagensPadrao = {
+        pat1_image: "images/12d.jpg",
+        pat2_image: "images/patrimonio-frota.jpg",
+        pat3_image: "images/12d.jpg"
+      };
+
+      function aplicarCorrecoes() {
+        document.querySelectorAll("#patrimonio [data-setting]").forEach((el) => {
+          const chave = el.getAttribute("data-setting");
+          const atual = (el.textContent || "").trim();
+          if (textosCorretos[chave] && (atual.includes("?") || !atual)) {
+            el.textContent = textosCorretos[chave];
+          }
+        });
+
+        document.querySelectorAll("#patrimonio img[data-setting-src]").forEach((img) => {
+          const chave = img.getAttribute("data-setting-src");
+          const srcAtual = (img.getAttribute("src") || "").trim();
+          const destino = imagensPadrao[chave] || "images/12d.jpg";
+
+          if (!srcAtual || srcAtual.includes("?")) {
+            img.setAttribute("src", destino);
+          }
+
+          img.onerror = function () {
+            if (img.getAttribute("src") !== "images/12d.jpg" && img.getAttribute("src") !== "/images/12d.jpg") {
+              img.setAttribute("src", "images/12d.jpg");
+            } else if (img.getAttribute("src") === "images/12d.jpg") {
+              img.setAttribute("src", "/images/12d.jpg");
+            }
+          };
+        });
+      }
+
+      aplicarCorrecoes();
+      window.addEventListener("load", () => {
+        aplicarCorrecoes();
+        setTimeout(aplicarCorrecoes, 300);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administração - SNPE/MF</title>
+  <link rel="icon" type="image/jpeg" href="/icon.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <h1>Administração SNPE/MF</h1>
+      <p class="muted">Acesso reservado a utilizadores autorizados.</p>
+      <label>E-mail <input type="email" id="loginEmail" required></label>
+      <label>Palavra-passe <input type="password" id="loginPassword" required></label>
+      <button type="submit" class="btn">Entrar</button>
+      <div id="loginError" class="error"></div>
+      <p class="muted small">Conta inicial: <code>admin@snpe.gov.gw</code> / <code>Admin@12345</code> (altere após primeiro acesso).</p>
+    </form>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">SNPE/MF <small>Admin</small></div>
+      <nav id="nav">
+        <button data-view="dashboard" class="active">📊 Dashboard</button>
+        <button data-view="news">📰 Notícias</button>
+        <button data-view="documents">📄 Documentos</button>
+        <button data-view="requests">📥 Pedidos</button>
+        <button data-view="users">👥 Utilizadores</button>
+        <button data-view="settings">⚙️ Configurações</button>
+        <button data-view="audit">🛡️ Auditoria</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div id="currentUser" class="muted small"></div>
+        <button id="logoutBtn" class="btn btn-muted">Sair</button>
+      </div>
+    </aside>
+    <main class="main">
+      <div id="msg" class="msg hidden"></div>
+
+      <section id="view-dashboard" class="view">
+        <div class="dash-hero">
+          <div>
+            <span class="section-tag" style="color:#ffd54f">Painel Administrativo</span>
+            <h2 style="color:#fff;margin:4px 0 8px">Bem-vindo ao SNPE/MF</h2>
+            <p id="dashWelcome" class="muted" style="color:#e5efe9">Gestão institucional, documentos, notícias e pedidos.</p>
+          </div>
+          <img src="/images/gestao.jpg" alt="Gestão" class="dash-hero-img">
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="dash-grid">
+          <div class="card">
+            <h3>Pedidos recentes</h3>
+            <div id="dashRequests" class="dash-list"></div>
+          </div>
+          <div class="card">
+            <h3>Notícias recentes</h3>
+            <div id="dashNews" class="dash-list"></div>
+          </div>
+          <div class="card">
+            <h3>Documentos recentes</h3>
+            <div id="dashDocs" class="dash-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-news" class="view hidden">
+        <div class="view-head section-head"><div><h2>📰 Notícias</h2><p class="muted small">Crie, publique e gira notícias com imagem.</p></div><button class="btn" id="newNewsBtn">+ Nova notícia</button></div>
+        <div id="newsFormWrap" class="card hidden"></div>
+        <div class="card"><table class="table"><thead><tr><th>Título</th><th>Estado</th><th>Publicação</th><th>Ações</th></tr></thead><tbody id="newsTable"></tbody></table></div>
+      </section>
+
+      <section id="view-documents" class="view hidden">
+        <div class="view-head section-head"><div><h2>📄 Documentos</h2><p class="muted small">Carregue PDFs, organize por categoria e publique.</p></div><button class="btn" id="newDocBtn">+ Novo documento</button></div>
+        <div id="docFormWrap" class="card hidden"></div>
+        <div class="card"><table class="table"><thead><tr><th>Título</th><th>Categoria</th><th>Estado</th><th>Versão</th><th>Ações</th></tr></thead><tbody id="docsTable"></tbody></table></div>
+      </section>
+
+      <section id="view-requests" class="view hidden">
+        <div class="view-head section-head"><div><h2>📥 Pedidos</h2><p class="muted small">Acompanhe, responda e atualize o estado dos pedidos.</p></div></div>
+        <div id="reqFormWrap" class="card hidden"></div>
+        <div class="card"><table class="table"><thead><tr><th>Protocolo</th><th>Requerente</th><th>Assunto</th><th>Estado</th><th>Data</th><th>Ações</th></tr></thead><tbody id="reqTable"></tbody></table></div>
+      </section>
+
+      <section id="view-users" class="view hidden">
+        <div class="view-head section-head"><div><h2>👥 Utilizadores</h2><p class="muted small">Gira contas e níveis de acesso por perfil.</p></div><button class="btn" id="newUserBtn">+ Novo utilizador</button></div>
+        <div id="userFormWrap" class="card hidden"></div>
+        <div class="card"><table class="table"><thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Ativo</th><th>Ações</th></tr></thead><tbody id="usersTable"></tbody></table></div>
+      </section>
+
+      <section id="view-settings" class="view hidden">
+        <div class="view-head section-head"><div><h2>⚙️ Configurações</h2><p class="muted small">Atualize contactos e informações institucionais.</p></div></div>
+        <form id="settingsForm" class="card form-grid"></form>
+      </section>
+
+      <section id="view-audit" class="view hidden">
+        <div class="view-head section-head"><div><h2>🛡️ Auditoria</h2><p class="muted small">Histórico de ações administrativas no sistema.</p></div></div>
+        <div class="card"><table class="table"><thead><tr><th>Data</th><th>Utilizador</th><th>Ação</th><th>Entidade</th><th>Detalhes</th></tr></thead><tbody id="auditTable"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

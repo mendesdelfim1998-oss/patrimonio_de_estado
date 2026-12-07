@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos Online - SNPE / MF</title>
+  <link rel="icon" type="image/jpeg" href="/icon.jpg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Barra Superior Institucional -->
+  <div id="site-header"></div>
+
+
+  <!-- Secção: Serviços e Pedidos Online -->
+  <section id="servicos" class="section bg-light">
+    <div class="container two-cols">
+      <div>
+        <span class="section-tag">Atendimento Digital</span>
+        <h2 class="section-title">Submeter Pedido ou Formulário ao SNPE</h2>
+        <p>
+          Utilize este formulário oficial para solicitar informações, agendar vistorias técnicas,
+          submeter pedidos de regularização patrimonial ou encaminhar documentação institucional.
+        </p>
+        <div class="notice-card">
+          <strong>Como funciona:</strong> Ao preencher e enviar, o pedido é registado no sistema e é gerado um
+          <strong>Número de Protocolo</strong> e um <strong>token de consulta</strong> para acompanhamento.
+        </div>
+      </div>
+
+      <form id="requestForm" class="portal-form">
+        <div class="form-group">
+          <label for="reqNome">Nome Completo ou Instituição *</label>
+          <input type="text" id="reqNome" required placeholder="Ex: Direção Geral / Nome do Cidadão">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reqTelefone">Telefone (Guiné-Bissau) *</label>
+            <input type="tel" id="reqTelefone" required placeholder="Ex: 955 000 000">
+          </div>
+          <div class="form-group">
+            <label for="reqEmail">E-mail de Contacto</label>
+            <input type="email" id="reqEmail" placeholder="exemplo@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reqTipo">Tipo de Pedido *</label>
+          <select id="reqTipo" required>
+            <option value="">Selecione o assunto...</option>
+            <option value="Pedido de Vistoria Técnica">Pedido de Vistoria Técnica</option>
+            <option value="Regularização de Imóvel do Estado">Regularização de Imóvel do Estado</option>
+            <option value="Cadastro / Inventário de Bens">Cadastro / Inventário de Bens</option>
+            <option value="Pedido de Informação / Certidão">Pedido de Informação / Certidão</option>
+            <option value="Outro Assunto Institucional">Outro Assunto Institucional</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reqMensagem">Descrição Detalhada do Pedido *</label>
+          <textarea id="reqMensagem" rows="4" required placeholder="Descreva o pedido, localização do bem ou referência do processo..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-green btn-full">Enviar Pedido e Gerar Protocolo</button>
+        <div id="protocoloBox" class="protocol-box hidden"></div>
+
+        <div class="status-check">
+          <h3>Consultar estado do pedido</h3>
+          <form id="statusForm" class="status-form">
+            <input type="text" id="statusToken" placeholder="Introduza o token de consulta" required>
+            <button type="submit" class="btn btn-green">Consultar</button>
+          </form>
+          <div id="statusBox" class="protocol-box hidden"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+
+  
+  <div id="site-footer"></div>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
